@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { site, whatsappLink } from "@/config/site";
+import { modules } from "@/config/content";
+import { whatsappLink } from "@/config/site";
 
 const fields = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name", error: "Please enter your name." },
@@ -10,6 +11,8 @@ const fields = [
   { name: "mobile", label: "Mobile number", type: "tel", autoComplete: "tel", error: "Please enter a 10-digit mobile number." },
 ] as const;
 type Name = (typeof fields)[number]["name"];
+
+const needs = ["All modules", ...modules.map((m) => m.short)];
 
 /** Accepts Indian mobile numbers, with or without +91 or a leading 0. */
 function cleanMobile(raw: string) {
@@ -20,6 +23,9 @@ function cleanMobile(raw: string) {
 
 const isValid = (name: Name, value: string) =>
   name === "mobile" ? cleanMobile(value) !== null : /\p{L}/u.test(value) && value.trim().length >= 2;
+
+const needsText = (chosen: string[]) =>
+  chosen.includes(needs[0]) ? needs[0] : chosen.join(", ") || "Not chosen yet";
 
 export function DemoForm() {
   const form = useRef<HTMLFormElement>(null);
@@ -41,12 +47,13 @@ export function DemoForm() {
     }
     const url = whatsappLink(
       [
-        `Hello, I would like a demo of ${site.name}.`,
+        "Hello, I would like a demo of your hospital management system.",
         "",
         `Name: ${get("name")}`,
         `Hospital: ${get("hospital")}`,
         `City: ${get("city")}`,
         `Mobile: ${cleanMobile(get("mobile"))}`,
+        `Needs: ${needsText(data.getAll("needs").map(String))}`,
       ].join("\n"),
     );
     setLink(url);
@@ -76,6 +83,14 @@ export function DemoForm() {
           </div>
         ))}
       </div>
+      <fieldset className="needs">
+        <legend>What do you need? <span>Choose any</span></legend>
+        <div>
+          {needs.map((n) => (
+            <label key={n}><input type="checkbox" name="needs" value={n} /><span>{n}</span></label>
+          ))}
+        </div>
+      </fieldset>
       <button className="btn" type="submit">Continue on WhatsApp</button>
       <p className="form-note">
         WhatsApp opens with your message ready to send. This website does not store your details. <a href="/privacy/">Read about privacy</a>

@@ -9,16 +9,14 @@ export default function NotFound() {
       <div className="wrap lost-grid">
         <div>
           <p className="lost-code">404</p>
-          <h1>This token is not in the queue.</h1>
-          <p className="lead">The page you are looking for does not exist or has moved.</p>
+          <h1>We could not find this page.</h1>
+          <p className="lead">It does not exist or has moved. The homepage shows every module.</p>
           <div className="actions">
             <a className="btn" href="/">Go to the homepage</a>
             <a className="btn btn-line" href="/#demo">Book a Demo</a>
           </div>
         </div>
-        <div className="arch arch-white">
-          <Art name="token" alt="A 3D queue token with a clock" sizes="(max-width: 60em) 60vw, 24rem" float eager />
-        </div>
+        <Art name="prescription" alt="A 3D paper with a tick" sizes="17.25rem" />
       </div>
     </section>
   );

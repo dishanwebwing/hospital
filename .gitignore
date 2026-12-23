@@ -8,6 +8,9 @@ next-env.d.ts
 # private settings
 .env
 .env.*
+*.pem
+*.key
+.vercel/
 
 # logs
 *.log

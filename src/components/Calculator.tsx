@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Art } from "./Art";
 
 const fields = {
   ahead: { label: "Patients ahead of you", min: 0, max: 60 },
@@ -29,7 +28,7 @@ export function Calculator() {
   const value = { ahead, minutes };
 
   return (
-    <div className="calc-grid">
+    <div className="calc-panel" data-reveal>
       <div className="calc-inputs">
         {(Object.keys(fields) as Key[]).map((key) => {
           const { label, min, max } = fields[key];
@@ -64,14 +63,11 @@ export function Calculator() {
         })}
       </div>
 
-      <div className="ticket">
-        <div className="ticket-main">
-          <p>Estimated wait</p>
-          <output htmlFor="calc-ahead calc-minutes" className="calc-result">{formatWait(ahead * minutes)}</output>
-          <p>{ahead} {ahead === 1 ? "patient" : "patients"} × {minutes} {minutes === 1 ? "minute" : "minutes"}</p>
-        </div>
-        <Art name="token" alt="" sizes="11rem" float className="ticket-art" />
-        <p className="ticket-foot">This is only an estimate. Real visits can be shorter or longer.</p>
+      <div className="calc-out">
+        <p>Estimated wait</p>
+        <output htmlFor="calc-ahead calc-minutes" className="calc-result">{formatWait(ahead * minutes)}</output>
+        <p>{ahead} {ahead === 1 ? "patient" : "patients"} × {minutes} {minutes === 1 ? "minute" : "minutes"}</p>
+        <p className="calc-note">This is only an estimate. Real visits can be shorter or longer. The numbers stay in your browser.</p>
       </div>
     </div>
   );

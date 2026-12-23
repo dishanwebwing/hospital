@@ -8,11 +8,16 @@ import "./globals.css";
 
 const onest = Onest({ subsets: ["latin"], display: "swap", variable: "--font" });
 
-const title = `${site.name} | Hospital appointment, queue and records system`;
+const title = `${site.name} for hospitals and clinics`;
 const description =
-  "Online booking, live queue, digital prescriptions, billing, lab, pharmacy and reports for hospitals and clinics. Book a demo to see how it works.";
+  "Hospital Management System for registration, doctors, beds, lab, pharmacy, billing, staff and reports. Made for hospitals and clinics. Book a demo.";
+
+/** Vercel sets VERCEL_ENV to "production" only for the live website. Every other build,
+ *  such as a preview branch, is hidden from Google. */
+const isLive = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
+  robots: isLive ? undefined : { index: false, follow: false },
   metadataBase: new URL(site.url),
   title: { default: title, template: `%s | ${site.name}` },
   description,
@@ -24,7 +29,7 @@ export const metadata: Metadata = {
     description,
     url: "/",
     locale: "en_IN",
-    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Less waiting. Better care. A 3D hospital with a calendar, token and ambulance." }],
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "Run your whole hospital from one system. A phone showing a sample screen with today’s numbers." }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/share.jpg"] },
 };

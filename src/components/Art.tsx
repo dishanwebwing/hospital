@@ -1,32 +1,35 @@
-import meta from "@/config/art.json";
+import art from "@/config/art.json";
 
-export type ArtName = keyof typeof meta;
+export type ArtName =
+  | "calendar" | "token" | "stethoscope" | "prescription"
+  | "hospital" | "chat" | "lock" | "reports"
+  | "wallet" | "ambulance" | "lab" | "pharmacy"
+  | "bed" | "staff" | "theatre" | "stock";
 
 type Props = {
   name: ArtName;
   /** Leave empty when the text beside the image already says the same thing. */
   alt: string;
   sizes: string;
-  float?: boolean;
-  eager?: boolean;
   className?: string;
 };
 
-export function Art({ name, alt, sizes, float, eager, className = "" }: Props) {
-  const { w, h, widths } = meta[name];
+const widths = art.widths;
+const largest = widths[widths.length - 1];
+
+export function Art({ name, alt, sizes, className = "" }: Props) {
   const src = (width: number) => `/art/${name}-${width}.webp`;
   return (
     // Pre-sized files with srcset: next/image adds nothing to a static export.
     <img
-      className={`art ${float ? "float" : ""} ${className}`}
-      src={src(widths[widths.length - 1])}
+      className={`art ${className}`}
+      src={src(largest)}
       srcSet={widths.map((width) => `${src(width)} ${width}w`).join(", ")}
       sizes={sizes}
-      width={w}
-      height={h}
+      width={largest}
+      height={largest}
       alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
+      loading="lazy"
       decoding="async"
     />
   );

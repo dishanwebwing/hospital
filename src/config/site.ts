@@ -5,7 +5,7 @@
  */
 export const site: Record<"name" | "phone" | "whatsapp" | "email" | "city" | "url", string> = {
   /** Temporary brand name. Change it once here and it changes everywhere. */
-  name: "Hospital Platform",
+  name: "Hospital Management System",
 
   /** Shown to visitors, for example "+91 98xxx xxxxx". */
   phone: "",
@@ -47,10 +47,10 @@ export const whatsappLink = (message: string) =>
   `https://wa.me/${digits(site.whatsapp)}?text=${encodeURIComponent(message)}`;
 
 export const nav = [
-  { label: "Features", href: "/#features" },
+  { label: "Modules", href: "/#modules" },
   { label: "Product", href: "/#product" },
-  { label: "How it works", href: "/#how-it-works" },
+  { label: "Patient journey", href: "/#journey" },
   { label: "Who it is for", href: "/#who-it-is-for" },
-  { label: "Calculator", href: "/#calculator" },
+  { label: "Live queue", href: "/#queue" },
   { label: "FAQ", href: "/#faq" },
 ];

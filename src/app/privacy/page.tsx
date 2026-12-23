@@ -16,7 +16,8 @@ export default function Privacy() {
 
       <h2>Demo request form</h2>
       <p>
-        When you fill in your name, hospital, city and mobile number, your browser puts them into a WhatsApp message.
+        When you fill in your name, hospital, city and mobile number and choose modules, your browser puts them into a
+        WhatsApp message.
         Nothing is sent until you press send in WhatsApp. This website keeps no copy.
       </p>
 
@@ -36,7 +37,8 @@ export default function Privacy() {
       </p>
 
       <h2>Sample screens</h2>
-      <p>The product screens on this website use made-up names and numbers. They do not show real patients.</p>
+      <p>The product screens on this website use made-up names and numbers. They do not show real patients or a real
+        hospital. The photo on the homepage was made with AI. It is not our hospital or a client.</p>
 
       <h2>Ask us to delete your details</h2>
       <p>

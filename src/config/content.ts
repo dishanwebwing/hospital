@@ -1,112 +1,157 @@
 import type { ArtName } from "@/components/Art";
-import { site } from "./site";
 
-export const features: { art: ArtName; title: string; text: string }[] = [
-  { art: "calendar", title: "Slot booking", text: "Patients choose a doctor, a day and a time slot before they leave home." },
-  { art: "token", title: "Live queue and expected time", text: "Patients see the token being served now and the time their turn is expected." },
-  { art: "stethoscope", title: "Doctor screen", text: "The doctor sees the next patient, their history and today’s queue on one screen." },
-  { art: "prescription", title: "Digital prescription", text: "Clear, typed prescriptions that patients can open again whenever they need them." },
-  { art: "chat", title: "WhatsApp and email messages", text: "Send reminders, offers and festival greetings to your patients from one place." },
-  { art: "lock", title: "Patient records and privacy", text: "Keep each patient’s records together and choose which staff can open them." },
-  { art: "wallet", title: "Billing", text: "Make bills for visits, tests and medicines, and see what is still to be paid." },
-  { art: "lab", title: "Lab", text: "Send test requests to the lab and add the report to the patient’s record." },
-  { art: "pharmacy", title: "Pharmacy", text: "The pharmacy sees the prescription and keeps track of medicines in stock." },
-  { art: "ambulance", title: "Emergency and ambulance", text: "Record emergency cases and ambulance requests so your team can act on them first." },
-  { art: "reports", title: "Reports", text: "See patients, appointments and billing for the day, week or month in simple charts." },
+export const groups = [
+  { id: "care", label: "Patient care" },
+  { id: "departments", label: "Departments" },
+  { id: "management", label: "Management" },
+] as const;
+export type Group = (typeof groups)[number]["id"];
+
+/** `short` is used in the demo form. `tone` is the card colour: 0 navy, 1 light sky, 2 sky, 3 white. */
+export const modules: { group: Group; art: ArtName; title: string; short: string; text: string; tone: 0 | 1 | 2 | 3 }[] = [
+  { group: "care", art: "lock", tone: 1, title: "Registration and records", short: "Registration", text: "Register a patient once and keep their visits, reports and bills together." },
+  { group: "care", art: "token", tone: 0, title: "Slot booking and queue", short: "Slot booking", text: "Patients book a time slot, get a token and see the live queue." },
+  { group: "care", art: "stethoscope", tone: 2, title: "Doctor and OPD", short: "Doctor (OPD)", text: "The doctor sees the next patient, past visits and reports on one screen." },
+  { group: "care", art: "prescription", tone: 0, title: "Digital prescription", short: "Prescription", text: "Clear, typed prescriptions for the patient and the pharmacy." },
+  { group: "care", art: "bed", tone: 2, title: "Admission and beds (IPD)", short: "Beds (IPD)", text: "See which beds are free, admit a patient and change their ward." },
+  { group: "care", art: "stethoscope", tone: 3, title: "Nursing", short: "Nursing", text: "Nurses note readings, medicines given and care tasks for each patient." },
+  { group: "care", art: "ambulance", tone: 1, title: "Emergency and ambulance", short: "Emergency", text: "Record emergency cases and ambulance requests, and act on them first." },
+  { group: "departments", art: "lab", tone: 3, title: "Lab and radiology", short: "Lab", text: "Get the test request and add the report to the patient’s record." },
+  { group: "departments", art: "pharmacy", tone: 2, title: "Pharmacy", short: "Pharmacy", text: "See the prescription, give the medicine and add it to the bill." },
+  { group: "departments", art: "theatre", tone: 3, title: "Operation theatre", short: "Operation theatre", text: "Plan each operation with its date, room, surgeon and team." },
+  { group: "management", art: "wallet", tone: 1, title: "Billing and insurance", short: "Billing", text: "Visits, tests, medicines and beds in one bill, with insurance claims." },
+  { group: "management", art: "staff", tone: 0, title: "Staff and attendance", short: "Staff", text: "Keep staff details, shifts, attendance and leave in one place." },
+  { group: "management", art: "stock", tone: 2, title: "Stock and purchase", short: "Stock", text: "Know what is in stock, what is running low and what you bought." },
+  { group: "management", art: "reports", tone: 3, title: "Reports", short: "Reports", text: "Patients, beds and collections for the day, week or month." },
+  { group: "management", art: "chat", tone: 1, title: "WhatsApp and email", short: "WhatsApp", text: "Send reminders, report updates and greetings to your patients." },
 ];
 
-export const steps: { art: ArtName; title: string; text: string }[] = [
-  { art: "calendar", title: "Book", text: "The patient picks a doctor and a time slot from their phone." },
-  { art: "token", title: "Token", text: "They get a token and follow the live queue from home." },
-  { art: "stethoscope", title: "Doctor", text: "They arrive near their turn. The doctor already has their details." },
-  { art: "prescription", title: "Prescription", text: "The prescription is saved and ready to open on their phone." },
+export const journey: { art: ArtName; title: string; text: string }[] = [
+  { art: "calendar", title: "Register", text: "Details are taken once." },
+  { art: "stethoscope", title: "Doctor", text: "Sees the history and adds notes." },
+  { art: "lab", title: "Lab", text: "Gets the test request." },
+  { art: "pharmacy", title: "Pharmacy", text: "Gets the prescription." },
+  { art: "bed", title: "Bed", text: "Given if the patient stays." },
+  { art: "wallet", title: "Bill", text: "All charges come together." },
+  { art: "prescription", title: "Discharge", text: "The summary is ready to take home." },
 ];
 
-export const audiences: { art: ArtName; title: string; line: string; points: string[] }[] = [
+export const audiences: { id: string; art: ArtName; title: string; line: string; points: string[]; button: string; tab: string }[] = [
   {
+    id: "owners",
+    art: "reports",
+    title: "Hospital owners",
+    line: "Know what is happening without asking around.",
+    points: ["Patients, beds, collections", "Status of departments", "Simple daily reports"],
+    button: "See the dashboard",
+    tab: "dashboard",
+  },
+  {
+    id: "doctors",
+    art: "stethoscope",
+    title: "Doctors and nurses",
+    line: "Give your attention to the patient, not the paperwork.",
+    points: ["History and past reports", "Typed prescriptions", "List of admitted patients"],
+    button: "See the doctor screen",
+    tab: "doctor",
+  },
+  {
+    id: "front-desk",
+    art: "wallet",
+    title: "Front desk and billing",
+    line: "Register, admit and bill without changing software.",
+    points: ["Search by name or mobile", "Free beds at a glance", "One bill for all charges"],
+    button: "See beds and billing",
+    tab: "beds",
+  },
+  {
+    id: "patients",
     art: "chat",
     title: "Patients",
     line: "Spend the wait at home, not in a crowded hall.",
-    points: ["Book without calling the front desk", "Know when to leave home", "Keep every prescription in one place"],
-  },
-  {
-    art: "stethoscope",
-    title: "Doctors",
-    line: "Give your attention to the patient, not the paperwork.",
-    points: ["See who is next at a glance", "Open past visits in seconds", "Call the next patient with one tap"],
-  },
-  {
-    art: "hospital",
-    title: "Hospitals",
-    line: "Run the front desk, doctors and billing together.",
-    points: ["A calmer waiting area", "Fewer “when is my turn?” questions", "Simple reports for the owner"],
+    points: ["Book a time slot", "Follow the live token", "Reports and prescriptions"],
+    button: "See the patient app",
+    tab: "patient",
   },
 ];
 
 export const problems: { art: ArtName; title: string; text: string; fix: string }[] = [
   {
-    art: "calendar",
-    title: "Long queues",
-    text: "Everyone arrives in the morning, takes a paper number and waits together.",
-    fix: "Time slots spread visits across the day, so fewer people wait at once.",
+    art: "lock",
+    title: "Lost files",
+    text: "Paper files go missing, and old visits are hard to find.",
+    fix: "Visits, reports and bills stay in one patient record.",
+  },
+  {
+    art: "bed",
+    title: "Unclear bed status",
+    text: "The front desk calls every ward to ask which bed is free.",
+    fix: "A bed map shows which beds are free, in use or ready soon.",
+  },
+  {
+    art: "wallet",
+    title: "Missed bills",
+    text: "A test or medicine is given, but it never reaches the final bill.",
+    fix: "Lab, pharmacy and bed charges go into the same bill.",
+  },
+  {
+    art: "stock",
+    title: "Medicine stock running out",
+    text: "You learn that a medicine is finished when a patient asks for it.",
+    fix: "A low-stock list shows what to buy before it runs out.",
   },
   {
     art: "token",
-    title: "Unclear timing",
-    text: "Patients keep asking the front desk when their turn will come.",
-    fix: "Each patient sees the live token number and an expected time on their phone.",
+    title: "Long queues",
+    text: "Everyone arrives in the morning, takes a paper number and waits together.",
+    fix: "Time slots and a live queue spread visits across the day.",
   },
   {
-    art: "chat",
-    title: "Missed appointments",
-    text: "Patients forget their visit and the doctor’s slot stays empty.",
-    fix: "WhatsApp and email reminders go out before the visit.",
-  },
-  {
-    art: "prescription",
-    title: "Lost prescriptions",
-    text: "Paper slips get lost, and handwriting can be hard to read.",
-    fix: "Typed prescriptions stay with the patient’s record and can be opened again.",
-  },
-  {
-    art: "lock",
-    title: "Manual registers",
-    text: "Finding one old entry means turning pages while patients wait.",
-    fix: "Search by name or mobile number, and choose which staff can see the records.",
+    art: "reports",
+    title: "No daily reports",
+    text: "The owner waits for someone to add up the day’s numbers.",
+    fix: "Patients, beds and collections are on one screen every day.",
   },
 ];
 
-export const faqs: { q: string; a: string }[] = [
+/** `confirm: true` shows "[To be confirmed]" after the answer and keeps it out of the FAQ data
+ *  for Google. Remove it when the answer is right. */
+export const faqs: { q: string; a: string; confirm?: boolean }[] = [
   {
-    q: `What does ${site.name} do?`,
-    a: "It helps a hospital or clinic manage appointments, the live queue, doctor visits, prescriptions, billing, lab, pharmacy and reports in one place.",
+    q: "Which modules are there?",
+    a: "There are 15, from registration, doctor, beds and nursing to lab, pharmacy, operation theatre, billing, staff, stock and reports.",
   },
   {
-    q: "Is it for small clinics or big hospitals?",
-    a: "Both. A clinic with one doctor can use the booking and queue, and a larger hospital can use more departments. Groups with more than one hospital can also use it.",
+    q: "Can we start with a few modules?",
+    a: "Yes. For example, begin with registration, doctor and billing, and add beds, lab or pharmacy later.",
+    confirm: true,
   },
   {
-    q: "How does the live queue work?",
-    a: "Each booked patient gets a token. When the doctor taps “Done & Call Next”, the queue moves forward and waiting patients see the new number on their phone.",
+    q: "Is it useful for a small clinic?",
+    a: "Yes. A clinic with one doctor can use registration, the queue, prescriptions and billing.",
   },
   {
-    q: "Is the expected time exact?",
-    a: "No. It is an estimate based on the queue. Some visits take longer and emergencies come first, so we show a time range instead of one fixed time.",
+    q: "Will you train our staff?",
+    a: "Yes. We show each team the screens they will use. In the demo, tell us how many people need training.",
+    confirm: true,
   },
   {
-    q: "Can we add patients who walk in without booking?",
-    a: "That is a common need, so tell us how your front desk handles walk-in patients today. We will show you in the demo how they fit into the same queue.",
+    q: "Can we move our old records?",
+    a: "Tell us how you keep them today: on paper, in Excel or in other software. We will check what can be moved.",
+    confirm: true,
   },
   {
-    q: "Who can see patient records?",
-    a: "The hospital decides which staff can open them. In the demo you can ask us how records are stored, who has access and how backups are handled.",
+    q: "Is patient data private?",
+    a: "The hospital decides which staff can open patient records. Ask us about storage and backups in the demo.",
+    confirm: true,
   },
   {
-    q: "Do we have to use every feature from the first day?",
-    a: "No. Tell us your biggest problem first. For example, you could begin with booking and the queue, and look at billing, lab and pharmacy later.",
+    q: "What about walk-in patients?",
+    a: "The front desk can add a walk-in patient and give them a token, so they join the same queue.",
+    confirm: true,
   },
   {
     q: "How much does it cost?",
-    a: "It depends on the size of your hospital and the features you need. Contact us for a plan and we will discuss it with you.",
+    a: "It depends on the size of your hospital and the modules you choose. Contact us for a plan.",
   },
 ];
