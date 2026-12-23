@@ -1,0 +1,20 @@
+# packages and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# private settings
+.env
+.env.*
+
+# logs
+*.log
+logs/
+
+# test screenshots
+screenshots/
+
+# working checklist, not part of the website
+product-claims.csv
